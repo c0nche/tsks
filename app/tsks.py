@@ -1,3 +1,4 @@
+import json
 from textual.app import App
 from textual.reactive import reactive
 from .services import load, save
@@ -9,11 +10,19 @@ class Tsks(App):
     tasks = reactive([], init=False)
     
     def on_mount(self) -> None:
-        self.tasks = load()
-        self.push_screen(TodayScreen())
+        try:
+            self.tasks = load()
+        except (json.JSONDecodeError, OSError, ValueError) as error:
+            self.notify(f"Could not decode tasks: {error}", severity="error")
+            self.tasks = []
+        finally:
+            self.push_screen(TodayScreen())
 
     def watch_tasks(self, new_tasks):
-       save(new_tasks) 
+        try:
+            save(new_tasks)
+        except OSError as error:
+            self.notify(f"Could not save tasks: {error}", severity="error")
 
 if __name__ == "__main__":
     app = Tsks()

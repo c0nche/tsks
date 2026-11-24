@@ -52,8 +52,8 @@ class Task:
             category = data["category"],
             desc_md = data.get("desc_md", ""),
             done = data.get("done", False),
-            deadline = date.fromisoformat(data["deadline"]) if data.get("deadline") else None,
-            completed_at = datetime.fromisoformat(data["completed_at"]) if data.get("completed_at") else None
+            deadline = datetime.fromisoformat(data["deadline"]).date() if data.get("deadline") else None,
+            completed_at = datetime.fromisoformat(data["completed_at"]).date() if data.get("completed_at") else None
         )
 
 

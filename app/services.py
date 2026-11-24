@@ -21,9 +21,9 @@ def get_today_todo(tasks: list[Task]) -> list[Task]:
             (task.deadline is None or task.deadline <= date.today())]
 
 def build_tree(tid: str, tasks: list[Task]) -> TreeNode:
-    node = TreeNode(get_task(tid))
+    node = TreeNode(get_task(tid, tasks))
     for sub in get_subtasks(tid, tasks):
-        node.subtasks.append(build_tree(sub.task_id))
+        node.subtasks.append(build_tree(sub.task_id, tasks))
     return node
 
 def get_task_tree(subtask_id: str, tasks: list[Task]) -> TreeNode:
@@ -71,9 +71,12 @@ def delete_task(task_id: str, tasks: list[Task]) -> list[Task]:
 def add_task(new_task: Task, tasks: list[Task]) -> list[Task]:
     return tasks + [new_task]
 
-def save(tasks: list[Task]):
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
+def save(tasks: list[Task]) -> None:
+    tmp = DATA_FILE.with_suffix(".json.tmp")
+    with tmp.open("w", encoding="utf-8") as f:
         json.dump([t.to_dict() for t in tasks], f, indent=2, ensure_ascii=False)
+        f.flush()
+    tmp.replace(DATA_FILE)
 
 def load() -> list[Task]:
     if not DATA_FILE.exists():

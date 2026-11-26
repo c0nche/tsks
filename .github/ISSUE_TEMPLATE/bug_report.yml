@@ -1,0 +1,95 @@
+name: Bug report
+description: Report something that works incorrectly in tsks
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report!
+
+        **Please do not attach your `tasks.json`** — it contains your personal tasks.
+        If the app crashed while loading data, tell us the `schema_version` field instead.
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do before the problem appeared?
+      placeholder: |
+        1. Run `tsks`
+        2. Press Enter on a task
+        3. See the crash
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Paste the error message or traceback, if any.
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: tsks version
+      description: Output of `tsks --version`
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python --version`
+      placeholder: "3.12.4"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: terminal
+    attributes:
+      label: Terminal emulator
+      description: Optional — may matter for TUI rendering issues.
+      placeholder: "Kitty 0.34, Windows Terminal, iTerm2..."
+
+  - type: input
+    id: schema
+    attributes:
+      label: Data schema version
+      description: Optional — the `schema_version` field from `tasks.json`. Never paste the whole file.
+      placeholder: "1"
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues for duplicates
+          required: true
+        - label: I reproduced this on the latest released version
+          required: false

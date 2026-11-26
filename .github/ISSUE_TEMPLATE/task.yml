@@ -1,0 +1,71 @@
+name: Development task
+description: An actionable work item from the project roadmap
+title: "[Task]: "
+labels: ["task", "roadmap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue — one deliverable. Keep the acceptance criteria checkable.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why is this needed? Link to the roadmap phase or discussion.
+    validations:
+      required: true
+
+  - type: textarea
+    id: work
+    attributes:
+      label: What to do
+      description: Concrete steps, file names, services or screens involved.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How do we know this is done?
+      placeholder: |
+        - [ ] ...
+        - [ ] Pilot test passes
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Other issues that must be done first, if any.
+      placeholder: "Blocked by #12"
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: What this issue deliberately does not cover, if anything.
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Roadmap phase
+      options:
+        - Phase 0 — start
+        - Phase 1 — data and services
+        - Phase 2 — packaging and CI
+        - Phase 3 — UI foundation
+        - Phase 4 — screens
+        - Phase 5 — polish and beta
+        - Phase 6 — distribution
+        - Phase 7 — website
+        - Phase 8 — maintenance
+    validations:
+      required: true
